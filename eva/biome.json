@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.0.6/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "formatter": {
     "enabled": true,
     "formatWithErrors": false,
@@ -17,14 +17,15 @@
       "!lib",
       "!node_modules",
       "!tmp",
-      "!**/package-lock.json"
+      "!**/package-lock.json",
+      "!src/parser/EvaParser.js"
     ]
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "suspicious": {
         "noConsole": { "level": "warn", "options": { "allow": ["log"] } }
       },
@@ -41,7 +42,13 @@
         "noUselessElse": "error"
       }
     },
-    "includes": ["**", "!coverage", "!dist", "!node_modules"]
+    "includes": [
+      "**",
+      "!coverage",
+      "!dist",
+      "!node_modules",
+      "!src/parser/EvaParser.js"
+    ]
   },
   "javascript": {
     "formatter": {
